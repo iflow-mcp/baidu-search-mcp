@@ -1,13 +1,13 @@
 #!/usr/bin/env node
-import type { Server } from '@modelcontextprotocol/sdk/server/index.js';
-import type { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
-import type {
+import { Server } from '@modelcontextprotocol/sdk/server/index.js';
+import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
+import {
   CallToolRequestSchema,
   ErrorCode,
   ListToolsRequestSchema,
   McpError,
-  ToolCall,
 } from '@modelcontextprotocol/sdk/types.js';
+import axios from 'axios';
 import type { AxiosInstance, AxiosError } from 'axios';
 
 interface BaiduReference {
@@ -66,10 +66,6 @@ class BaiduSearchServer {
   private axiosInstance: AxiosInstance;
 
   constructor() {
-    // 注：实际导入会在运行时完成
-    const { Server } = require('@modelcontextprotocol/sdk/server/index.js');
-    const axios = require('axios');
-
     this.server = new Server(
       {
         name: 'baidu-search-mcp',
@@ -144,7 +140,7 @@ class BaiduSearchServer {
       ],
     }));
 
-    this.server.setRequestHandler(CallToolRequestSchema, async (request: ToolCall) => {
+    this.server.setRequestHandler(CallToolRequestSchema, async (request: any) => {
       if (request.params.name !== 'baidu_search') {
         throw new McpError(
           ErrorCode.MethodNotFound,
@@ -193,9 +189,10 @@ class BaiduSearchServer {
       } catch (error) {
         if (error && typeof error === 'object' && 'isAxiosError' in error) {
           const axiosError = error as AxiosError;
+          const errorMessage = (axiosError.response?.data as any)?.message || axiosError.message;
           throw new McpError(
             ErrorCode.InternalError,
-            `百度AI搜索API错误: ${axiosError.response?.data?.message || axiosError.message}`
+            `百度AI搜索API错误: ${errorMessage}`
           );
         }
         throw error;
@@ -204,8 +201,6 @@ class BaiduSearchServer {
   }
 
   async run(): Promise<void> {
-    // 注：实际导入会在运行时完成
-    const { StdioServerTransport } = require('@modelcontextprotocol/sdk/server/stdio.js');
     const transport = new StdioServerTransport();
     await this.server.connect(transport);
     console.error('百度AI搜索MCP服务器已启动');

@@ -1,10 +1,10 @@
 {
-  "name": "baidu-search-mcp",
+  "name": "@iflow-mcp/baidu-search-mcp",
   "version": "0.1.0",
   "description": "百度文心搜索MCP服务器",
   "type": "module",
   "bin": {
-    "baidu-search-mcp": "./build/index.js"
+    "baidu-search-mcp": "build/index.js"
   },
   "files": [
     "build"
@@ -22,11 +22,20 @@
   "author": "",
   "license": "MIT",
   "dependencies": {
-    "@modelcontextprotocol/sdk": "0.6.0",
-    "axios": "^1.8.4"
+    "@modelcontextprotocol/sdk": "^0.6.0",
+    "axios": "^1.13.2"
   },
   "devDependencies": {
     "@types/node": "^20.11.24",
     "typescript": "^5.3.3"
-  }
+  },
+  "main": "index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iflow-mcp/baidu-search-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/iflow-mcp/baidu-search-mcp/issues"
+  },
+  "homepage": "https://github.com/iflow-mcp/baidu-search-mcp#readme"
 }
